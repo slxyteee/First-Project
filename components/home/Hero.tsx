@@ -81,7 +81,7 @@ export default function Hero() {
         {/* Architectural grid lines */}
         <motion.div
           className="absolute inset-0 opacity-[0.03]"
-          style={{ y: springY1 }}
+          style={{ y: springY1, willChange: 'transform' }}
         >
           <svg className="w-full h-full" xmlns="http://www.w3.org/2000/svg">
             <defs>
@@ -100,6 +100,8 @@ export default function Hero() {
             background: 'radial-gradient(circle, rgba(201, 168, 112, 0.06) 0%, transparent 70%)',
             y: y2,
             filter: 'blur(40px)',
+            willChange: 'transform',
+            transform: 'translateZ(0)',
           }}
         />
 
@@ -109,6 +111,8 @@ export default function Hero() {
           style={{
             background: 'radial-gradient(circle, rgba(201, 168, 112, 0.04) 0%, transparent 70%)',
             filter: 'blur(60px)',
+            willChange: 'transform',
+            transform: 'translateZ(0)',
           }}
         />
 
@@ -171,7 +175,7 @@ export default function Hero() {
 
       {/* Main content */}
       <motion.div
-        style={{ opacity, scale: springScale, zIndex: 2 }}
+        style={{ opacity, scale: springScale, zIndex: 2, willChange: 'transform, opacity' }}
         className="relative container-luxury pt-32 pb-24 flex flex-col"
       >
         {mounted && (
